@@ -3,7 +3,6 @@ name: Livraison
 on:
   push:
     branches: [main]
-    paths: ["app/**"]
 
 permissions:
   contents: write
