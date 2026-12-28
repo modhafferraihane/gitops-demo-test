@@ -1,5 +1,5 @@
 replicas: 1
 image:
   repository: ghcr.io/modhafferraihane/gitops-demo-test
-  tag: "84c2181b7af0f8d6b57ed782da1a185ff0da4c05"
+  tag: "d5347cb8a46c3704018693025ade404259d4dd4f"
 nodePort: 30080
