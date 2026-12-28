@@ -1,0 +1,11 @@
+configs:
+  params:
+    server.insecure: true
+server:
+  service:
+    type: NodePort
+    nodePortHttp: 30081
+dex:
+  enabled: false
+notifications:
+  enabled: false
