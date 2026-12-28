@@ -1,0 +1,2 @@
+replicas: 3
+nodePort: 30082
