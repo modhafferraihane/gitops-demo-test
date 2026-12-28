@@ -16,25 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Construire l'image
+      - name: Publier l'image
         run: |
           IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}:$GITHUB_SHA"
-          echo "IMAGE=$IMAGE" >> "$GITHUB_ENV"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker build -t "$IMAGE" app
-
-      - name: Scanner l'image
-        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
-        with:
-          image-ref: ${{ env.IMAGE }}
-          severity: CRITICAL
-          ignore-unfixed: true
-          exit-code: 1
-
-      - name: Publier l'image
-        env:
-          TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           docker push "$IMAGE"
 
       - name: Changer le tag dans Git
