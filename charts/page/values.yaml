@@ -1,4 +1,4 @@
-replicas: 1
+replicas: 2
 image:
   repository: ghcr.io/modhafferraihane/gitops-demo-test
   tag: "3c78831fe0de6a4f741269df3349ab5fab145875"
