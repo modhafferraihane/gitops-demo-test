@@ -1,5 +1,5 @@
 replicas: 1
 image:
   repository: ghcr.io/modhafferraihane/gitops-demo-test
-  tag: "alpine"
+  tag: "696030e5e7994d9176156fb471097e592094b239"
 nodePort: 30080
